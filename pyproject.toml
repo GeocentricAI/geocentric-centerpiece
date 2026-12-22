@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geocentric-centerpiece"
+version = "5.0.0"
+description = "Geocentric Centerpiece V5: 122M 2D-planning chess transformer inference engine, CLI, UCI driver, HTTP API, and built-in GUI for CUDA, ROCm, and MPS."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.1.0",
+    "python-chess>=1.999",
+]
+
+[project.scripts]
+centerpiece = "centerpiece.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["centerpiece*"]
+
+[tool.setuptools.package-data]
+centerpiece = ["web/*", "web/audio/*"]
